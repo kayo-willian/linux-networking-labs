@@ -13,6 +13,6 @@ solving them, not just the final result.
 | # | Topic | Concepts |
 |---|-------|----------|
 | 01 | Own Network Recon | Interfaces, default gateway, ARP cache, DNS resolution, CLI vs GUI |
-| 02 | - | - |
+| 02 | Wifi Troubleshooting | Fixed a Realtek Wi-Fi adapter that scanned networks but couldn't connect, by replacing its driver via DKMS. |
 
 More labs will be added as I go deeper into Linux networking.
