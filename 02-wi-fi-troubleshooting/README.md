@@ -1,4 +1,4 @@
-# Linux Wi-Fi Troubleshooting: Realtek RTL8188FU (RTL8188FTV)
+# Lab 02 · Linux Wi-Fi troubleshooting with the Realtek RTL8188FU (RTL8188FTV)
 
 ## Overview
 
@@ -500,23 +500,8 @@ With Ethernet disconnected, IPv4, DNS and connectivity kept working perfectly, u
 - DNS testing
 - Command-line troubleshooting
 
-## AI Assistance
-
-**THIS LAB WAS CONDUCTED WITH THE ASSISTANCE OF CHATGPT (GPT-5.6 LUNA), WHICH SUPPORTED ME THROUGHOUT THE ENTIRE DIAGNOSTIC, TROUBLESHOOTING, RESULT INTERPRETATION, AND PROCEDURE DEFINITION PROCESS.**
-
-To be transparent: AI was used as a support tool during the process, helping to:
-
-- interpret command output (`nmcli`, `ethtool`, `journalctl`, `dkms`);
-- form hypotheses about the cause of the association failure;
-- analyze the NetworkManager logs and identify the `authenticating → disconnected` pattern;
-- identify the issue related to the generic `rtl8xxxu` driver;
-- guide the installation of the `rtl8188fu` driver via DKMS;
-- interpret the DKMS states (`added`, `built`, `installed`) and the errors encountered along the way;
-- validate the reasoning behind the Ethernet-disconnect isolation test;
-- structure this documentation.
-
-All commands were executed and validated by me on my own Ubuntu environment. The AI did not run any commands, it only supported technical interpretation and organization of the process.
-
 ## Conclusion
 
 The initial problem, a Wi-Fi adapter that was detected but unable to associate with any network, was resolved by correctly identifying the active driver (`rtl8xxxu`), replacing it with a chipset-specific driver (`rtl8188fu`, built via DKMS), and fully validating connectivity, including an isolation test that proved Internet traffic was flowing exclusively through the Wi-Fi interface. This case reinforces the importance of diagnosing at the right layer (the driver) instead of insisting on configuration tweaks when the symptoms (scanning works, association fails) already point elsewhere.
+
+[Development credits](../README.md#development-credits) · [Back to Linux Networking Labs](../README.md)

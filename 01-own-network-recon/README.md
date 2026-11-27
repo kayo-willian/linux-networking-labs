@@ -1,4 +1,4 @@
-# Lab 01, Linux Network Discovery (Reading My Own Network Configuration)
+# Lab 01 · Linux network discovery
 
 ## Objective
 Learn to "read" the network configuration of my own Ubuntu machine using
@@ -64,12 +64,12 @@ using, or troubleshoot why it can't reach outside its own network.
 
 ### `ip neigh show`
 Shows the ARP cache, devices on the local network the machine has recently
-"talked" to.
+"talked" to. Hardware identifiers in the captured output are partially masked.
 
 ```
-192.168.1.1 dev enp2s0 lladdr 48:ed:e6:f2:89:10 STALE
-192.168.1.37 dev enp2s0 lladdr 4c:57:39:ad:e9:8d STALE
-fe80::4aed:e6ff:fef2:8910 dev enp2s0 lladdr 48:ed:e6:f2:89:10 router REACHABLE
+192.168.1.1 dev enp2s0 lladdr 48:ed:e6:xx:xx:xx STALE
+192.168.1.37 dev enp2s0 lladdr 4c:57:39:xx:xx:xx STALE
+fe80::xxxx:xxxx:xxxx:xxxx dev enp2s0 lladdr 48:ed:e6:xx:xx:xx router REACHABLE
 ```
 
 **Observation:** This is exactly the ARP table concept from the network
@@ -101,8 +101,9 @@ I'd use this command when I want to check DNS configuration, but now I
 know that on modern Ubuntu I might need `resolvectl status` to get the
 real answer.
 
-### `hostname -I`
-Quickly shows the machine's own IP address.
+### `hostname -i` and `hostname -I`
+
+The transcript records the lowercase `-i` lookup, which resolves the hostname. Uppercase `-I` lists configured addresses.
 
 ```
 kayo@ubuntu:~$ hostname -l
@@ -158,3 +159,5 @@ expected address.
   and connected, without parsing the full `ip addr` output.
 - Command flags are case-sensitive, `hostname -i` and `hostname -I` are
   not the same thing.
+
+[Back to Linux Networking Labs](../README.md)
