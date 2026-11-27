@@ -23,8 +23,8 @@ Cada laboratório documenta os comandos executados, as saídas reais coletadas, 
 
 | Laboratório | O que o registro abrange |
 | --- | --- |
-| [01 · Descoberta de rede no Linux](docs/labs/01-own-network-recon/README.md) | Leitura da interface cabeada do Ubuntu, rota DHCP, cache de vizinhos e resolvedor DNS local. |
-| [02 · Diagnóstico de Wi-Fi USB Realtek](docs/labs/02-wi-fi-troubleshooting/README.md) | Falha de associação, erros de compilação DKMS, substituição do driver e isolamento da Ethernet para validar o Wi-Fi. |
+| [01 · Descoberta de rede no Linux](docs/laboratorios/01-descoberta-de-rede/README.md) | Leitura da interface cabeada do Ubuntu, rota DHCP, cache de vizinhos e resolvedor DNS local. |
+| [02 · Diagnóstico de Wi-Fi USB Realtek](docs/laboratorios/02-diagnostico-de-wi-fi/README.md) | Falha de associação, erros de compilação DKMS, substituição do driver e isolamento da Ethernet para validar o Wi-Fi. |
 
 ## Escopo técnico
 
@@ -42,7 +42,7 @@ Cada laboratório documenta os comandos executados, as saídas reais coletadas, 
 - [Índice da documentação em inglês](../docs/README.md)
 - [Laboratórios relacionados no Packet Tracer](https://github.com/kayo-willian/packet-tracer-labs)
 
-Os laboratórios numerados estão em `docs/labs/`; as versões completas em português brasileiro estão em `pt-BR/docs/labs/`, a partir da raiz do repositório. Cada idioma aponta para o outro. As transcrições de terminal, erros e resultados registrados são preservados; são observações históricas, não novos testes nem garantias universais de compatibilidade.
+Os laboratórios numerados estão em `docs/labs/`; as versões completas em português brasileiro estão em `pt-BR/docs/laboratorios/`, a partir da raiz do repositório. Cada idioma aponta para o outro. As transcrições de terminal, erros e resultados registrados são preservados; são observações históricas, não novos testes nem garantias universais de compatibilidade.
 
 ## Créditos de desenvolvimento
 

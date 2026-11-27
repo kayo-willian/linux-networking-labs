@@ -1,6 +1,6 @@
 # Lab 01 · Linux network discovery
 
-[Português (Brasil)](../../../pt-BR/docs/labs/01-own-network-recon/README.md) · [Lab index](../../README.md) · [Home](../../../README.md) · [Next lab](../02-wi-fi-troubleshooting/README.md)
+[Português (Brasil)](../../../pt-BR/docs/laboratorios/01-descoberta-de-rede/README.md) · [Lab index](../../README.md) · [Home](../../../README.md) · [Next lab](../02-wi-fi-troubleshooting/README.md)
 
 ## Objective
 Learn to "read" the network configuration of my own Ubuntu machine using

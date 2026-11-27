@@ -46,7 +46,7 @@ solving them, not just the final result.
 - [Portuguese documentation index](pt-BR/docs/README.md)
 - [Related Packet Tracer labs](https://github.com/kayo-willian/packet-tracer-labs)
 
-The numbered labs are under `docs/labs/`; complete Brazilian Portuguese counterparts are under `pt-BR/docs/labs/`. Each language links to the other. Terminal transcripts, errors and recorded outcomes are preserved; these are historical observations, not newly executed tests or universal compatibility guarantees.
+The numbered labs are under `docs/labs/`; complete Brazilian Portuguese counterparts are under `pt-BR/docs/laboratorios/`. Each language links to the other. Terminal transcripts, errors and recorded outcomes are preserved; these are historical observations, not newly executed tests or universal compatibility guarantees.
 
 ## Development credits
 

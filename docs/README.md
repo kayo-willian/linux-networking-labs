@@ -8,8 +8,8 @@ The labs follow the order of the original experiments. Start with the observatio
 
 | Lab | Focus | Evidence and outcome | Translation |
 | --- | --- | --- | --- |
-| [01 · Linux network discovery](labs/01-own-network-recon/README.md) | Interface addressing, routes, neighbors and DNS | Read-only command output; hostname option error and correction | [PT-BR](../pt-BR/docs/labs/01-own-network-recon/README.md) |
-| [02 · Realtek USB Wi-Fi troubleshooting](labs/02-wi-fi-troubleshooting/README.md) | Association failure, kernel modules and DKMS | Driver identification, build errors, replacement and connectivity with Ethernet disconnected | [PT-BR](../pt-BR/docs/labs/02-wi-fi-troubleshooting/README.md) |
+| [01 · Linux network discovery](labs/01-own-network-recon/README.md) | Interface addressing, routes, neighbors and DNS | Read-only command output; hostname option error and correction | [PT-BR](../pt-BR/docs/laboratorios/01-descoberta-de-rede/README.md) |
+| [02 · Realtek USB Wi-Fi troubleshooting](labs/02-wi-fi-troubleshooting/README.md) | Association failure, kernel modules and DKMS | Driver identification, build errors, replacement and connectivity with Ethernet disconnected | [PT-BR](../pt-BR/docs/laboratorios/02-diagnostico-de-wi-fi/README.md) |
 
 ## Reading the records
 

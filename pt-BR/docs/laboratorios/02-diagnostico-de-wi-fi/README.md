@@ -1,6 +1,6 @@
 # Lab 02 · Diagnóstico de Wi-Fi no Linux com Realtek RTL8188FU (RTL8188FTV)
 
-[English](../../../../docs/labs/02-wi-fi-troubleshooting/README.md) · [Índice dos laboratórios](../../README.md) · [Início](../../../README.md) · [Laboratório anterior](../01-own-network-recon/README.md)
+[English](../../../../docs/labs/02-wi-fi-troubleshooting/README.md) · [Índice dos laboratórios](../../README.md) · [Início](../../../README.md) · [Laboratório anterior](../01-descoberta-de-rede/README.md)
 
 ## Visão geral
 
@@ -510,4 +510,4 @@ O problema inicial, um adaptador Wi-Fi detectado, mas incapaz de se associar a q
 
 Este é um registro histórico, não uma garantia de compatibilidade com kernels atuais ou com outros adaptadores. Um sinal forte, a mensagem `ssid-not-found` ou a presença de um módulo em `lsmod` não comprovam isoladamente a causa da falha nem a disponibilidade de outros módulos. A conclusão se apoia na sequência de evidências deste caso, especialmente a troca do driver e o teste de isolamento. Os comandos de blacklist, atualização do initramfs e reinicialização alteram o host; antes de repeti-los, verifique a compatibilidade e mantenha um caminho alternativo de acesso. O driver externo não teve sua segurança nem sua compatibilidade futura avaliadas neste registro.
 
-[Créditos de desenvolvimento](../../../README.md#créditos-de-desenvolvimento) · [Índice dos laboratórios](../../README.md) · [Início](../../../README.md) · [Laboratório anterior](../01-own-network-recon/README.md)
+[Créditos de desenvolvimento](../../../README.md#créditos-de-desenvolvimento) · [Índice dos laboratórios](../../README.md) · [Início](../../../README.md) · [Laboratório anterior](../01-descoberta-de-rede/README.md)

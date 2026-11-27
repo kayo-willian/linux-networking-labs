@@ -8,8 +8,8 @@ Os laboratórios seguem a ordem dos experimentos originais. Comece pelo registro
 
 | Laboratório | Foco | Evidência e resultado | Tradução |
 | --- | --- | --- | --- |
-| [01 · Descoberta de rede no Linux](labs/01-own-network-recon/README.md) | Endereçamento de interfaces, rotas, vizinhos e DNS | Saídas de comandos somente para leitura; erro na opção de hostname e correção | [EN](../../docs/labs/01-own-network-recon/README.md) |
-| [02 · Diagnóstico de Wi-Fi USB Realtek](labs/02-wi-fi-troubleshooting/README.md) | Falha de associação, módulos de kernel e DKMS | Identificação do driver, erros de compilação, substituição e conectividade com Ethernet desconectada | [EN](../../docs/labs/02-wi-fi-troubleshooting/README.md) |
+| [01 · Descoberta de rede no Linux](laboratorios/01-descoberta-de-rede/README.md) | Endereçamento de interfaces, rotas, vizinhos e DNS | Saídas de comandos somente para leitura; erro na opção de hostname e correção | [EN](../../docs/labs/01-own-network-recon/README.md) |
+| [02 · Diagnóstico de Wi-Fi USB Realtek](laboratorios/02-diagnostico-de-wi-fi/README.md) | Falha de associação, módulos de kernel e DKMS | Identificação do driver, erros de compilação, substituição e conectividade com Ethernet desconectada | [EN](../../docs/labs/02-wi-fi-troubleshooting/README.md) |
 
 ## Como ler os registros
 

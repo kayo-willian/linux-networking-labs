@@ -1,6 +1,6 @@
 # Lab 02 · Linux Wi-Fi troubleshooting with the Realtek RTL8188FU (RTL8188FTV)
 
-[Português (Brasil)](../../../pt-BR/docs/labs/02-wi-fi-troubleshooting/README.md) · [Lab index](../../README.md) · [Home](../../../README.md) · [Previous lab](../01-own-network-recon/README.md)
+[Português (Brasil)](../../../pt-BR/docs/laboratorios/02-diagnostico-de-wi-fi/README.md) · [Lab index](../../README.md) · [Home](../../../README.md) · [Previous lab](../01-own-network-recon/README.md)
 
 ## Overview
 

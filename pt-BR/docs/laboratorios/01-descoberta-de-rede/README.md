@@ -1,6 +1,6 @@
 # Lab 01 · Descoberta de rede no Linux
 
-[English](../../../../docs/labs/01-own-network-recon/README.md) · [Índice dos laboratórios](../../README.md) · [Início](../../../README.md) · [Próximo laboratório](../02-wi-fi-troubleshooting/README.md)
+[English](../../../../docs/labs/01-own-network-recon/README.md) · [Índice dos laboratórios](../../README.md) · [Início](../../../README.md) · [Próximo laboratório](../02-diagnostico-de-wi-fi/README.md)
 
 ## Objetivo
 
@@ -122,4 +122,4 @@ O único contratempo foi digitar `hostname -l` (L minúsculo) em vez de `hostnam
 
 Este é um registro histórico de observação, não um teste novo. `ip neigh show` exibe vizinhos IPv4 (ARP) e IPv6 (NDP). O resultado de `hostname -i` depende da resolução do hostname; não substitui a listagem de endereços de interfaces. A saída de `resolvectl status` não foi registrada nesta sessão.
 
-[Índice dos laboratórios](../../README.md) · [Início](../../../README.md) · [Próximo laboratório](../02-wi-fi-troubleshooting/README.md)
+[Índice dos laboratórios](../../README.md) · [Início](../../../README.md) · [Próximo laboratório](../02-diagnostico-de-wi-fi/README.md)
