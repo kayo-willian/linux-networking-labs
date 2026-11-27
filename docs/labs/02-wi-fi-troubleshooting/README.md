@@ -4,7 +4,7 @@
 
 ## Overview
 
-This lab documents a real Wi-Fi troubleshooting case on Ubuntu, involving a Realtek RTL8188FTV USB adapter that was recognized by the system and could list available networks, but could not associate with any network. The case was resolved by identifying the generic driver in use (`rtl8xxxu`), building a chipset-specific driver (`rtl8188fu`) via DKMS, and fully validating connectivity.
+This lab documents a real Wi-Fi troubleshooting case on Ubuntu, involving a Realtek RTL8188FTV USB adapter that was recognized by the system and could list available networks, but could not associate with any network. The case was resolved by identifying the generic driver in use (`rtl8xxxu`), building a chipset-specific driver (`rtl8188fu`) via DKMS, and validating connectivity in the recorded tests.
 
 > **Privacy note:** all SSIDs, MAC addresses, IP addresses, passwords, UUIDs and other identifiers in this README have been sanitized. Values were replaced with fictitious examples, kept technically coherent with each other so the troubleshooting logic stays intact.
 >
@@ -12,7 +12,7 @@ This lab documents a real Wi-Fi troubleshooting case on Ubuntu, involving a Real
 
 ## Lab Objective
 
-Diagnose and fix a Wi-Fi connection failure on a USB Realtek adapter running Ubuntu, determine whether the root cause was the driver, the NetworkManager configuration, credentials, or the network environment, and definitively validate that Internet traffic was flowing exclusively through the Wi-Fi interface.
+Diagnose and fix a Wi-Fi connection failure on a USB Realtek adapter running Ubuntu, determine whether the root cause was the driver, the NetworkManager configuration, credentials, or the network environment, and validate that Internet traffic in the recorded tests was flowing exclusively through the Wi-Fi interface.
 
 ## Environment
 
@@ -92,7 +92,7 @@ IN-USE  BSSID              SSID              MODE   CHAN  RATE        SIGNAL
         02:AA:BB:CC:DD:07  NeighborNetwork4  Infra  7     270 Mbit/s  47
 ```
 
-The scan confirmed the target network (`HomeNetwork`) was visible with maximum signal strength (100), ruling out range or antenna issues.
+The scan confirmed the target network (`HomeNetwork`) was visible with maximum signal strength (100), making insufficient range or antenna issues less likely in this case, but not ruling them out by itself.
 
 ## Connection Attempts
 
@@ -134,7 +134,7 @@ $ nmcli connection up "TestHotspot"
 Erro: Ativação da conexão falhou: Não foi possível encontrar a rede Wi-Fi
 ```
 
-The same error repeated even against a test network fully controlled by me, which ruled out a wrong password/network configuration and pointed to a lower-level issue in the stack (driver/firmware).
+The same error repeated even against a test network fully controlled by me, which made a wrong password/network configuration less likely and pointed to a lower-level issue in the stack (driver/firmware).
 
 ## BSSID Investigation
 
@@ -147,7 +147,7 @@ $ nmcli connection up "HomeNetwork"
 Erro: Ativação da conexão falhou: Não foi possível encontrar a rede Wi-Fi
 ```
 
-The error persisted identically even when pinned to the exact BSSID, which ruled out AP roaming/ambiguity as the cause and reinforced the hypothesis of a driver-level authentication/association failure.
+The error persisted identically even when pinned to the exact BSSID, which made AP roaming/ambiguity less likely as the cause and reinforced the hypothesis of a driver-level authentication/association failure.
 
 ## NetworkManager Logs
 
@@ -185,7 +185,7 @@ bus-info: 2-1.6.2:1.0
 supports-statistics: yes
 ```
 
-The active driver was `rtl8xxxu`, a generic driver built into the kernel for several Realtek chipsets. It recognizes the hardware and allows scanning, but has incomplete support for the RTL8188FTV specifically, which explains the consistent association failure.
+The active driver was `rtl8xxxu`, a generic driver built into the kernel for several Realtek chipsets. It recognized the hardware and allowed scanning; the diagnosis indicated incomplete support for the RTL8188FTV in this environment, explaining the recurring association failure.
 
 ## Kernel Identification
 
@@ -207,7 +207,7 @@ mac80211   1933312  1 rtl8xxxu
 cfg80211   1536000  2 mac80211,rtl8xxxu
 ```
 
-Confirmed that only `rtl8xxxu` was loaded, no alternative driver (`rtl8188fu`, `r8188eu`) was available on the system.
+Confirmed that of the three checked drivers only `rtl8xxxu` was loaded. This output does not establish whether alternative modules (`rtl8188fu`, `r8188eu`) were available but unloaded.
 
 ## Driver Installation
 
@@ -217,7 +217,7 @@ $ apt policy rtl8188fu-dkms
 Nota: Não é possível encontrar o pacote rtl8188fu-dkms
 ```
 
-The correct driver isn't available in the default Ubuntu repositories, so it had to be built manually via DKMS from source.
+The package `rtl8188fu-dkms` was not found in the Ubuntu repositories configured on the test host, so the replacement driver was built manually via DKMS from source.
 
 ```
 $ sudo apt update
@@ -348,7 +348,7 @@ IN-USE  BSSID              SSID              MODE   CHAN  RATE        SIGNAL
         02:AA:BB:CC:DD:04  NeighborNetwork2  Infra  4     130 Mbit/s  50
 ```
 
-With the new driver, the same network that consistently failed (`HomeNetwork`) associated and connected normally, with no change to the password, SSID, or NetworkManager configuration. This confirms the root cause was the driver, not the network configuration.
+With the new driver, the same network that consistently failed (`HomeNetwork`) associated and connected normally, with no change to the password, SSID, or NetworkManager configuration. This supports the diagnosis that the driver was responsible in the tested environment, rather than the network configuration.
 
 ## IP Configuration
 
@@ -406,7 +406,7 @@ Direct IPv4 connectivity and DNS resolution confirmed. The IPv6 address returned
 
 ## Ethernet Isolation Test
 
-To definitively validate that Internet traffic was going through Wi-Fi, and not "hidden" behind Ethernet (which had a lower metric and therefore priority), the Ethernet interface was manually disconnected:
+To validate that the recorded Internet test traffic was going through Wi-Fi, and not "hidden" behind Ethernet (which had a lower metric and therefore priority), the Ethernet interface was manually disconnected:
 
 ```
 $ nmcli device disconnect enp2s0
@@ -453,7 +453,7 @@ PING google.com (<IPv6_REDACTED>) 56 data bytes
 rtt min/avg/max/mdev = 45.409/45.924/46.136/0.300 ms
 ```
 
-With Ethernet disconnected, IPv4, DNS and connectivity kept working perfectly, unambiguously proving that Internet traffic was going **exclusively through Wi-Fi**, now running the `rtl8188fu` driver.
+With Ethernet disconnected, IPv4 connectivity and DNS resolution continued to work, demonstrating that the recorded Internet test traffic was going **exclusively through Wi-Fi**, now running the `rtl8188fu` driver.
 
 ## Final Validation
 
@@ -478,12 +478,12 @@ With Ethernet disconnected, IPv4, DNS and connectivity kept working perfectly, u
 
 1. Hardware detection does not mean driver functionality.
 2. Seeing a Wi-Fi network does not guarantee successful association.
-3. Logs are essential for diagnosing NetworkManager issues; `ssid-not-found` after a full scan points to an authentication/association failure, not to signal or configuration.
+3. Logs are essential for diagnosing NetworkManager issues; in this case `ssid-not-found` after a full scan was consistent with an authentication/association failure, but the message alone does not exclude signal or configuration problems.
 4. Identifying the active kernel module (`ethtool -i`) is a critical early diagnostic step.
 5. DKMS allows external kernel modules to be built and tracked for the currently running kernel.
 6. A successful ping while Ethernet is connected does not prove Wi-Fi is carrying traffic; routing metrics can hide the real path.
-7. Disconnecting Ethernet provides a stronger, unambiguous validation of Wi-Fi connectivity.
-8. Troubleshooting should be evidence-driven: pinning the BSSID, creating a controlled test network, and reading `dkms status` between attempts were all steps that ruled out hypotheses one by one instead of guessing.
+7. Disconnecting Ethernet provides a stronger validation of Wi-Fi connectivity in the tested scenario.
+8. Troubleshooting should be evidence-driven: pinning the BSSID, creating a controlled test network, and reading `dkms status` between attempts were all steps that helped narrow hypotheses one by one instead of guessing.
 
 ## Skills Demonstrated
 
@@ -504,7 +504,7 @@ With Ethernet disconnected, IPv4, DNS and connectivity kept working perfectly, u
 
 ## Conclusion
 
-The initial problem, a Wi-Fi adapter that was detected but unable to associate with any network, was resolved by correctly identifying the active driver (`rtl8xxxu`), replacing it with a chipset-specific driver (`rtl8188fu`, built via DKMS), and fully validating connectivity, including an isolation test that proved Internet traffic was flowing exclusively through the Wi-Fi interface. This case reinforces the importance of diagnosing at the right layer (the driver) instead of insisting on configuration tweaks when the symptoms (scanning works, association fails) already point elsewhere.
+The initial problem, a Wi-Fi adapter that was detected but unable to associate with any network, was resolved by correctly identifying the active driver (`rtl8xxxu`), replacing it with a chipset-specific driver (`rtl8188fu`, built via DKMS), and validating connectivity, including an isolation test that demonstrated the recorded Internet test traffic was flowing exclusively through the Wi-Fi interface. This case reinforces the importance of diagnosing at the right layer (the driver) instead of insisting on configuration tweaks when the symptoms (scanning works, association fails) already point elsewhere.
 
 ## Technical note and record limits
 

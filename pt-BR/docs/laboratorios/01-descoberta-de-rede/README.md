@@ -52,7 +52,7 @@ default via 192.168.1.1 dev enp2s0 proto dhcp src 192.168.1.230 metric 100
 Eu usaria esse comando quando precisasse confirmar qual gateway uma máquina está usando ou diagnosticar por que ela não consegue alcançar destinos fora da própria rede.
 
 ### `ip neigh show`
-Mostra o cache ARP, com dispositivos na rede local com os quais a máquina se comunicou recentemente. Os identificadores de hardware na saída capturada estão parcialmente mascarados.
+Mostra as entradas de vizinhos IPv4 (ARP) e IPv6 (NDP) em cache para dispositivos na rede local. Os identificadores de hardware na saída capturada estão parcialmente mascarados.
 
 ```
 192.168.1.1 dev enp2s0 lladdr 48:ed:e6:xx:xx:xx STALE
@@ -94,7 +94,7 @@ kayo@ubuntu:~$ hostname -i
 192.168.1.230
 ```
 
-**Observação:** O mesmo IP exibido por `ip addr show`, mas obtido de forma mais rápida, em uma linha. Útil para scripts ou verificações rápidas.
+**Observação:** Nesta sessão, o resultado correspondeu ao IP exibido por `ip addr show`. Para scripts ou verificações rápidas, lembre-se de que `hostname -i` resolve o hostname, enquanto `hostname -I` lista os endereços configurados.
 
 ### `nmcli device status`
 Mostra o estado de cada interface de rede em uma visão mais amigável e resumida que `ip addr`.

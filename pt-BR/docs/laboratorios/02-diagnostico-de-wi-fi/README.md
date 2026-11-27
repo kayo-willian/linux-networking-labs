@@ -4,7 +4,7 @@
 
 ## Visão geral
 
-Este laboratório documenta um caso real de diagnóstico de Wi-Fi no Ubuntu, envolvendo um adaptador USB Realtek RTL8188FTV que era reconhecido pelo sistema e conseguia listar as redes disponíveis, mas não conseguia se associar a nenhuma delas. O caso foi resolvido identificando o driver genérico em uso (`rtl8xxxu`), compilando um driver específico do chipset (`rtl8188fu`) via DKMS e validando a conectividade.
+Este laboratório documenta um caso real de diagnóstico de Wi-Fi no Ubuntu, envolvendo um adaptador USB Realtek RTL8188FTV que era reconhecido pelo sistema e conseguia listar as redes disponíveis, mas não conseguia se associar a nenhuma delas. O caso foi resolvido identificando o driver genérico em uso (`rtl8xxxu`), compilando um driver específico do chipset (`rtl8188fu`) via DKMS e validando a conectividade nos testes registrados.
 
 > **Nota de privacidade:** todos os SSIDs, endereços MAC, IPs, senhas, UUIDs e outros identificadores neste README foram sanitizados. Os valores foram substituídos por exemplos fictícios, mantidos tecnicamente coerentes entre si para preservar a lógica do diagnóstico.
 >
@@ -92,7 +92,7 @@ IN-USE  BSSID              SSID              MODE   CHAN  RATE        SIGNAL
         02:AA:BB:CC:DD:07  NeighborNetwork4  Infra  7     270 Mbit/s  47
 ```
 
-A varredura confirmou que a rede-alvo (`HomeNetwork`) estava visível com intensidade de sinal máxima (100), afastando a hipótese de alcance insuficiente ou problema de antena neste caso.
+A varredura confirmou que a rede-alvo (`HomeNetwork`) estava visível com intensidade de sinal máxima (100), tornando menos provável a hipótese de alcance insuficiente ou problema de antena neste caso, sem descartá-la apenas por esse resultado.
 
 ## Tentativas de conexão
 
@@ -134,7 +134,7 @@ $ nmcli connection up "TestHotspot"
 Erro: Ativação da conexão falhou: Não foi possível encontrar a rede Wi-Fi
 ```
 
-O mesmo erro se repetiu mesmo em uma rede de testes totalmente controlada por mim, afastando a hipótese de senha incorreta/configuração de rede e apontando para um problema em uma camada inferior da pilha (driver/firmware).
+O mesmo erro se repetiu mesmo em uma rede de testes totalmente controlada por mim, tornando menos provável a hipótese de senha incorreta/configuração de rede e apontando para um problema em uma camada inferior da pilha (driver/firmware).
 
 ## Investigação do BSSID
 
@@ -147,7 +147,7 @@ $ nmcli connection up "HomeNetwork"
 Erro: Ativação da conexão falhou: Não foi possível encontrar a rede Wi-Fi
 ```
 
-O erro persistiu de forma idêntica mesmo ao fixar o BSSID exato, afastando a hipótese de roaming/ambiguidade de APs e reforçando a hipótese de falha de autenticação/associação no nível do driver.
+O erro persistiu de forma idêntica mesmo ao fixar o BSSID exato, tornando menos provável a hipótese de roaming/ambiguidade de APs e reforçando a hipótese de falha de autenticação/associação no nível do driver.
 
 ## Logs do NetworkManager
 
@@ -207,7 +207,7 @@ mac80211   1933312  1 rtl8xxxu
 cfg80211   1536000  2 mac80211,rtl8xxxu
 ```
 
-Foi confirmado que apenas `rtl8xxxu` estava carregado; não havia driver alternativo (`rtl8188fu`, `r8188eu`) disponível no sistema segundo o registro do laboratório.
+Foi confirmado que, dos três drivers consultados, apenas `rtl8xxxu` estava carregado. Essa saída não comprova se módulos alternativos (`rtl8188fu`, `r8188eu`) estavam disponíveis, mas não carregados.
 
 ## Instalação do driver
 
@@ -217,7 +217,7 @@ $ apt policy rtl8188fu-dkms
 Nota: Não é possível encontrar o pacote rtl8188fu-dkms
 ```
 
-O driver correto não estava disponível nos repositórios padrão configurados no Ubuntu, portanto precisou ser compilado manualmente a partir do código-fonte via DKMS.
+O pacote `rtl8188fu-dkms` não foi encontrado nos repositórios Ubuntu configurados no host de testes; por isso, o driver substituto foi compilado manualmente a partir do código-fonte via DKMS.
 
 ```
 $ sudo apt update
@@ -348,7 +348,7 @@ IN-USE  BSSID              SSID              MODE   CHAN  RATE        SIGNAL
         02:AA:BB:CC:DD:04  NeighborNetwork2  Infra  4     130 Mbit/s  50
 ```
 
-Com o novo driver, a mesma rede que falhava constantemente (`HomeNetwork`) associou-se e conectou-se normalmente, sem alteração de senha, SSID ou configuração do NetworkManager. Isso confirmou o driver como causa do problema neste ambiente, e não a configuração da rede.
+Com o novo driver, a mesma rede que falhava constantemente (`HomeNetwork`) associou-se e conectou-se normalmente, sem alteração de senha, SSID ou configuração do NetworkManager. Isso sustenta o diagnóstico de que o driver era responsável no ambiente testado, e não a configuração da rede.
 
 ## Configuração IP
 
@@ -406,7 +406,7 @@ Conectividade IPv4 direta e resolução DNS confirmadas. O endereço IPv6 retorn
 
 ## Teste de isolamento da Ethernet
 
-Para validar que o tráfego de Internet estava passando pelo Wi-Fi e não estava "oculto" pela Ethernet (que tinha métrica menor e, portanto, prioridade), a interface Ethernet foi desconectada manualmente:
+Para validar que o tráfego de Internet dos testes registrados estava passando pelo Wi-Fi e não estava "oculto" pela Ethernet (que tinha métrica menor e, portanto, prioridade), a interface Ethernet foi desconectada manualmente:
 
 ```
 $ nmcli device disconnect enp2s0
@@ -453,7 +453,7 @@ PING google.com (<IPv6_REDACTED>) 56 data bytes
 rtt min/avg/max/mdev = 45.409/45.924/46.136/0.300 ms
 ```
 
-Com Ethernet desconectada, IPv4, DNS e conectividade continuaram funcionando, comprovando que o tráfego de Internet observado nos testes passava **exclusivamente pelo Wi-Fi**, agora utilizando o driver `rtl8188fu`.
+Com Ethernet desconectada, a conectividade IPv4 e a resolução DNS continuaram funcionando, demonstrando que o tráfego de Internet observado nos testes passava **exclusivamente pelo Wi-Fi**, agora utilizando o driver `rtl8188fu`.
 
 ## Validação final
 
@@ -478,12 +478,12 @@ Com Ethernet desconectada, IPv4, DNS e conectividade continuaram funcionando, co
 
 1. Detectar hardware não significa que o driver funciona plenamente.
 2. Ver uma rede Wi-Fi não garante associação bem-sucedida.
-3. Logs são essenciais para diagnosticar problemas no NetworkManager; `ssid-not-found` após uma varredura completa apontou neste caso para falha de autenticação/associação, não para sinal ou configuração.
+3. Logs são essenciais para diagnosticar problemas no NetworkManager; neste caso, `ssid-not-found` após uma varredura completa foi compatível com falha de autenticação/associação, mas a mensagem sozinha não exclui problemas de sinal ou configuração.
 4. Identificar o módulo ativo do kernel (`ethtool -i`) é uma etapa inicial crítica de diagnóstico.
 5. DKMS permite compilar e acompanhar módulos externos para o kernel em execução.
 6. Um ping bem-sucedido com Ethernet conectada não comprova que o Wi-Fi transporta o tráfego; métricas de roteamento podem ocultar o caminho real.
-7. Desconectar Ethernet oferece uma validação mais forte e inequívoca da conectividade Wi-Fi no cenário testado.
-8. O diagnóstico deve ser orientado por evidências: fixar o BSSID, criar uma rede de testes controlada e consultar `dkms status` entre as tentativas foram etapas que afastaram hipóteses uma a uma, em vez de adivinhar.
+7. Desconectar Ethernet oferece uma validação mais forte da conectividade Wi-Fi no cenário testado.
+8. O diagnóstico deve ser orientado por evidências: fixar o BSSID, criar uma rede de testes controlada e consultar `dkms status` entre as tentativas foram etapas que ajudaram a restringir hipóteses uma a uma, em vez de adivinhar.
 
 ## Habilidades demonstradas
 
@@ -504,7 +504,7 @@ Com Ethernet desconectada, IPv4, DNS e conectividade continuaram funcionando, co
 
 ## Conclusão
 
-O problema inicial, um adaptador Wi-Fi detectado, mas incapaz de se associar a qualquer rede, foi resolvido identificando corretamente o driver ativo (`rtl8xxxu`), substituindo-o por um driver específico do chipset (`rtl8188fu`, compilado via DKMS) e validando a conectividade, inclusive por meio de um teste de isolamento que comprovou que o tráfego de Internet testado passava exclusivamente pela interface Wi-Fi. O caso reforça a importância de diagnosticar na camada correta (driver) em vez de insistir em ajustes de configuração quando os sintomas (varredura funciona, associação falha) apontam para outra causa.
+O problema inicial, um adaptador Wi-Fi detectado, mas incapaz de se associar a qualquer rede, foi resolvido identificando corretamente o driver ativo (`rtl8xxxu`), substituindo-o por um driver específico do chipset (`rtl8188fu`, compilado via DKMS) e validando a conectividade, inclusive por meio de um teste de isolamento que demonstrou que o tráfego de Internet testado passava exclusivamente pela interface Wi-Fi. O caso reforça a importância de diagnosticar na camada correta (driver) em vez de insistir em ajustes de configuração quando os sintomas (varredura funciona, associação falha) apontam para outra causa.
 
 ## Nota técnica e limites do registro
 

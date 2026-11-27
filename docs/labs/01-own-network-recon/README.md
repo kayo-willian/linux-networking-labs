@@ -65,8 +65,8 @@ I'd use this command when I need to confirm what gateway a machine is
 using, or troubleshoot why it can't reach outside its own network.
 
 ### `ip neigh show`
-Shows the ARP cache, devices on the local network the machine has recently
-"talked" to. Hardware identifiers in the captured output are partially masked.
+Shows cached IPv4 (ARP) and IPv6 (NDP) neighbor entries for devices on
+the local network. Hardware identifiers in the captured output are partially masked.
 
 ```
 192.168.1.1 dev enp2s0 lladdr 48:ed:e6:xx:xx:xx STALE
@@ -93,7 +93,7 @@ options edns0 trust-ad
 search home
 ```
 
-**Observation:** This one confused me at first, `127.0.0.53` isn't a real
+**Observation:** This one confused me at first, `127.0.0.53` isn't a remote
 DNS server, it's a local stub resolver managed by `systemd-resolved`. My
 actual upstream DNS (probably assigned by the router through DHCP) is
 hidden behind it. To see the real DNS server I'd need to run
@@ -121,8 +121,9 @@ kayo@ubuntu:~$ hostname -i
 192.168.1.230
 ```
 
-**Observation:** Same IP shown by `ip addr show`, just a faster, one-line
-way to get it. Good for scripts or quick checks.
+**Observation:** In this session the result matched the IP shown by `ip addr show`.
+For scripts or quick checks, remember that `hostname -i` resolves the hostname,
+whereas `hostname -I` lists configured addresses.
 
 ### `nmcli device status`
 Shows the status of each network interface in a friendlier, more
@@ -144,8 +145,8 @@ The only hiccup was typing `hostname -l` (lowercase L) instead of
 `hostname -I` (uppercase i), which threw an "invalid option" error and
 printed the full usage help for the command. Not a real networking
 problem, just a typo, but it's a good reminder that Linux flags are
-case-sensitive: `-i` and `-I` do different things (`-i` gives the IP,
-`-I` gives all IPs). Running `hostname -i` worked and returned the
+case-sensitive: `-i` and `-I` do different things (`-i` resolves the hostname,
+`-I` lists configured addresses). Running `hostname -i` worked and returned the
 expected address.
 
 ## What I learned
