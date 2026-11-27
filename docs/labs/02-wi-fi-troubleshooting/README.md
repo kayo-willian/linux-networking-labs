@@ -1,5 +1,7 @@
 # Lab 02 · Linux Wi-Fi troubleshooting with the Realtek RTL8188FU (RTL8188FTV)
 
+[Português (Brasil)](../../../pt-BR/docs/labs/02-wi-fi-troubleshooting/README.md) · [Lab index](../../README.md) · [Home](../../../README.md) · [Previous lab](../01-own-network-recon/README.md)
+
 ## Overview
 
 This lab documents a real Wi-Fi troubleshooting case on Ubuntu, involving a Realtek RTL8188FTV USB adapter that was recognized by the system and could list available networks, but could not associate with any network. The case was resolved by identifying the generic driver in use (`rtl8xxxu`), building a chipset-specific driver (`rtl8188fu`) via DKMS, and fully validating connectivity.
@@ -504,4 +506,8 @@ With Ethernet disconnected, IPv4, DNS and connectivity kept working perfectly, u
 
 The initial problem, a Wi-Fi adapter that was detected but unable to associate with any network, was resolved by correctly identifying the active driver (`rtl8xxxu`), replacing it with a chipset-specific driver (`rtl8188fu`, built via DKMS), and fully validating connectivity, including an isolation test that proved Internet traffic was flowing exclusively through the Wi-Fi interface. This case reinforces the importance of diagnosing at the right layer (the driver) instead of insisting on configuration tweaks when the symptoms (scanning works, association fails) already point elsewhere.
 
-[Development credits](../README.md#development-credits) · [Back to Linux Networking Labs](../README.md)
+## Technical note and record limits
+
+This is a historical record, not a compatibility guarantee for current kernels or other adapters. Strong signal, the `ssid-not-found` message, or a module appearing in `lsmod` do not independently establish the cause of a failure or the availability of other modules. The conclusion rests on the evidence sequence in this case, particularly driver replacement and the isolation test. The blacklist, initramfs update and reboot commands change the host; check compatibility and keep an alternative access path before repeating them. The external driver's security and future compatibility were not assessed in this record.
+
+[Development credits](../../../README.md#development-credits) · [Lab index](../../README.md) · [Home](../../../README.md) · [Previous lab](../01-own-network-recon/README.md)

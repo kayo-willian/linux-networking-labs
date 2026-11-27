@@ -1,5 +1,7 @@
 # Lab 01 · Linux network discovery
 
+[Português (Brasil)](../../../pt-BR/docs/labs/01-own-network-recon/README.md) · [Lab index](../../README.md) · [Home](../../../README.md) · [Next lab](../02-wi-fi-troubleshooting/README.md)
+
 ## Objective
 Learn to "read" the network configuration of my own Ubuntu machine using
 terminal commands, without changing anything yet, just observing and
@@ -160,4 +162,8 @@ expected address.
 - Command flags are case-sensitive, `hostname -i` and `hostname -I` are
   not the same thing.
 
-[Back to Linux Networking Labs](../README.md)
+## Technical note and record limits
+
+This is a historical observation record, not a new test. `ip neigh show` displays IPv4 (ARP) and IPv6 (NDP) neighbors. The result of `hostname -i` depends on hostname resolution; it is not a substitute for listing interface addresses. No `resolvectl status` output was recorded in this session.
+
+[Lab index](../../README.md) · [Home](../../../README.md) · [Next lab](../02-wi-fi-troubleshooting/README.md)
